@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Love Game ❤️</title>
+
+<!-- خط فاخر -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    background:
+    radial-gradient(circle at top,#ffb6c1,#ff5d8f,#1b0b16);
+    font-family:'Cairo',sans-serif;
+    color:white;
+}
+
+/* خلفية متوهجة */
+body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+    url("https://www.transparenttextures.com/patterns/stardust.png");
+    opacity:0.2;
+}
+
+/* الصفحات */
+.screen{
+    position:absolute;
+    width:100%;
+    height:100%;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:20px;
+    z-index:2;
+}
+
+.active{
+    display:flex;
+    animation:fade 1s;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* العنوان */
+.main-title{
+    font-family:'Great Vibes',cursive;
+    font-size:75px;
+    margin-bottom:20px;
+    text-shadow:0 0 20px rgba(255,255,255,0.7);
+}
+
+/* الكارد */
+.card{
+    width:360px;
+    backdrop-filter:blur(12px);
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.2);
+    border-radius:35px;
+    padding:30px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.35);
+    text-align:center;
+}
+
+/* الصور */
+.photo{
+    width:240px;
+    height:240px;
+    object-fit:cover;
+    border-radius:30px;
+    margin-bottom:20px;
+    border:4px solid rgba(255,255,255,0.4);
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* النص */
+.question{
+    font-size:28px;
+    margin-bottom:25px;
+    font-weight:700;
+}
+
+/* الأزرار */
+button{
+    width:100%;
+    padding:16px;
+    margin:10px 0;
+    border:none;
+    border-radius:18px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+    transition:0.4s;
+    background:linear-gradient(135deg,#ffffff,#ffd6e5);
+    color:#ff2f75;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+button:hover{
+    transform:translateY(-4px) scale(1.03);
+}
+
+/* النهاية */
+.final-text{
+    font-family:'Great Vibes',cursive;
+    font-size:65px;
+    margin-top:15px;
+    text-shadow:0 0 20px rgba(255,255,255,0.6);
+}
+
+/* القلوب */
+.heart{
+    position:absolute;
+    color:#fff;
+    animation:float 7s linear infinite;
+    opacity:0.8;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) scale(0);
+    }
+    100%{
+        transform:translateY(-10vh) scale(1.5);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- البداية -->
+<div class="screen active" id="start">
+
+    <div class="card">
+
+        <h1 class="main-title">
+            Love Game ❤️
+        </h1>
+
+        <img class="photo"
+        src="https://i.imgur.com/Wp0JYQx.jpg">
+
+        <button onclick="showScreen('q1')">
+            Start Our Story ✨
+        </button>
+
+    </div>
+
+</div>
+
+<!-- السؤال 1 -->
+<div class="screen" id="q1">
+
+    <div class="card">
+
+        <img class="photo"
+        src="https://i.imgur.com/Z8qvF5R.jpg">
+
+        <div class="question">
+            من أكثر شخص يحبك؟ 🥺
+        </div>
+
+        <button onclick="next1()">
+            أنتِ طبعاً ❤️
+        </button>
+
+        <button onclick="wrong()">
+            لا أعرف 😭
+        </button>
+
+    </div>
+
+</div>
+
+<!-- السؤال 2 -->
+<div class="screen" id="q2">
+
+    <div class="card">
+
+        <img class="photo"
+        src="https://i.imgur.com/5X6V6QK.jpg">
+
+        <div class="question">
+            هل ستبقى معي دائماً؟ 💍
+        </div>
+
+        <button onclick="showScreen('final')">
+            للأبد ❤️
+        </button>
+
+        <button onclick="wrong()">
+            ربما 😭
+        </button>
+
+    </div>
+
+</div>
+
+<!-- النهاية -->
+<div class="screen" id="final">
+
+    <div class="card">
+
+        <img class="photo"
+        src="https://i.imgur.com/Jm8XGKp.jpg">
+
+        <div class="final-text">
+            I Love You Forever ❤️
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function showScreen(id){
+
+    document.querySelectorAll(".screen").forEach(screen=>{
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+}
+
+function next1(){
+
+    alert("إجابة صحيحة 😍");
+
+    showScreen("q2");
+}
+
+function wrong(){
+
+    alert("إجابة خاطئة 😭");
+}
+
+/* قلوب متحركة */
+
+setInterval(()=>{
+
+    let heart=document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML="❤";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=(Math.random()*25+15)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },7000);
+
+},250);
+
+</script>
+
+</body>
+</html>
